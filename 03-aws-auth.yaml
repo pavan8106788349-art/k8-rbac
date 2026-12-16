@@ -1,36 +1,21 @@
 apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: aws-auth
-  namespace: kube-system
-
 data:
   mapRoles: |
-    - groups:
+    - rolearn: arn:aws:iam::353617811136:role/eksctl-roboshop-nodegroup-spot-NodeInstanceRole-cWQginJTLgYa
+      groups:
       - system:bootstrappers
       - system:nodes
-      rolearn: arn:aws:iam::111122223333:role/my-role
       username: system:node:{{EC2PrivateDNSName}}
-
-    - groups:
-      - eks-console-dashboard-full-access-group
-      rolearn: arn:aws:iam::111122223333:role/my-console-viewer-role
-      username: my-console-viewer-role
-
   mapUsers: |
     - groups:
       - roboshop-trainee
       userarn: arn:aws:iam::353617811136:user/suresh
       username: suresh
-    - groups:
-      - roboshop-trainee
-      userarn: arn:aws:iam::353617811136:user/John
-      username: John
-    - groups:
-      - roboshop-trainee
-      userarn: arn:aws:iam::353617811136:user/rahim
-      username: rahim
-    - groups:
-      - roboshop-admin
-      userarn: arn:aws:iam::353617811136:user/ramesh
-      username: ramesh
+  kind: ConfigMap    
+metadata:
+  creationTimestamp: "2026-12-16T05:33:42Z"
+  name: aws-auth
+  namespace: kube-system
+  resourceVersion: "1233"
+  uid: a4f5d17d-251e-4b1e-bd3a-2d56bf0552d0
+
