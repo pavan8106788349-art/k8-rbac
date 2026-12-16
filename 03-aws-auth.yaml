@@ -15,13 +15,21 @@ data:
       groups:
         - system:masters
   mapUsers: |
-    - userarn: arn:aws:iam::353617811136:user/suresh
-      username: suresh
       groups:
         - roboshop-trainee
-    - userarn: arn:aws:iam::353617811136:user/ramesh
-      username: ramesh
+          userarn: arn:aws:iam::353617811136:user/suresh
+          username: suresh
       groups:
         - roboshop-trainee
+          userarn: arn:aws:iam::353617811136:user/john
+          username: john 
+      groups:
+        - roboshop-trainee
+          userarn: arn:aws:iam::353617811136:user/rahim
+          username: rahim 
+      groups:
+        - roboshop-trainee
+          userarn: arn:aws:iam::353617811136:user/ramesh
+          username: ramesh
 
 
